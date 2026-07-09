@@ -1,0 +1,94 @@
+/* ============================================================================
+ * data.js — SkillLink Voice & Visual Accessibility Suite
+ * Mock data only. No network, no backend. Everything is hard-coded here so the
+ * prototype runs fully offline (file:// or localhost) per the alpha brief.
+ *
+ * Exposed as a single global `APP_DATA` (plain <script>, not a module) so that
+ * app.js can read it directly.
+ * ==========================================================================*/
+
+const APP_DATA = {
+  /* Primary persona used across all three screens (keeps the feature coherent) */
+  persona: {
+    name: "Amirah Zulkifli",
+    role: "Aspiring social-media designer",
+    location: "Klang Valley",
+    availability: "Part-time",
+    segment: "B40",
+  },
+
+  /* Pilot framing — the "local organisation" required by criterion 9.0 */
+  pilot: {
+    org: "University Career Centre",
+    banner: "University Career Centre · SkillLink Accessibility Pilot",
+  },
+
+  /* --------------------------------------------------------------------------
+   * Screen 1 — lesson transcript, read aloud by the Web Speech API.
+   * Two language versions so the EN / Bahasa Malaysia toggle can switch BOTH
+   * the spoken voice AND the on-screen text. Each is an array of paragraphs;
+   * app.js splits them into per-word <span>s for boundary-event highlighting.
+   * ------------------------------------------------------------------------*/
+  lesson: {
+    title: "Mobile Design Basics — Lesson 3: Canva poster layout",
+    provider: "SOLS Foundation",
+    lessonNo: 3,
+    transcript: {
+      en: [
+        "Welcome to Lesson 3. Today we design a simple poster in Canva. A good poster guides the eye in a clear order, and we call this visual hierarchy. The most important message should be the largest and the boldest, so a viewer understands it within three seconds.",
+        "Start with one focal point. This is the single element you want people to notice first, usually the headline or a key image. Make it big, give it space, and let everything else support it. If two things shout at once, the poster feels noisy and the message gets lost.",
+        "Contrast makes the focal point stand out. Pair a dark, heavy title against a light background, or place a bright brand colour next to calm neutral tones. Contrast is not only colour; it is also size, weight, and shape. Strong contrast helps readers with low vision and reads well on small phone screens.",
+        "Finally, use spacing to keep the layout calm. Group related items together and leave generous empty space, called white space, around them. Even margins and consistent gaps make a poster feel trustworthy and easy to scan. Save your work, export as PNG, and you are ready to share.",
+      ],
+      ms: [
+        "Selamat datang ke Pelajaran 3. Hari ini kita reka satu poster ringkas dalam Canva. Poster yang baik memandu mata dalam susunan yang jelas, dan kita panggil ini hierarki visual. Mesej paling penting perlu paling besar dan paling tebal, supaya penonton faham dalam masa tiga saat.",
+        "Mulakan dengan satu titik fokus. Ini elemen tunggal yang anda mahu orang perasan dahulu, biasanya tajuk utama atau imej penting. Jadikan ia besar, beri ruang, dan biar yang lain menyokongnya. Jika dua perkara menjerit serentak, poster jadi bising dan mesej hilang.",
+        "Kontras menjadikan titik fokus menonjol. Padankan tajuk gelap dan tebal dengan latar belakang cerah, atau letak warna jenama terang di sebelah warna neutral yang tenang. Kontras bukan sahaja warna; ia juga saiz, berat, dan bentuk. Kontras kuat membantu pembaca berpenglihatan rendah dan jelas di skrin telefon kecil.",
+        "Akhir sekali, guna ruang untuk mengekalkan susun atur yang tenang. Kumpulkan item berkaitan bersama dan tinggalkan ruang kosong yang luas, dipanggil ruang putih, di sekelilingnya. Margin sekata dan jarak konsisten menjadikan poster terasa boleh dipercayai dan mudah diimbas. Simpan kerja anda, eksport sebagai PNG, dan anda sedia untuk berkongsi.",
+      ],
+    },
+  },
+
+  /* --------------------------------------------------------------------------
+   * Screen 2 — gig dataset for the voice/text search.
+   * Spread across design / writing / data-entry / video so the NLP-style
+   * matcher has real range to rank over.
+   * ------------------------------------------------------------------------*/
+  gigs: [
+    { id: 1, title: "Cafe social post design", org: "KitaKopi Cafe", location: "Petaling Jaya", pay: 35, tags: ["graphic design", "canva", "social media", "poster"], beginnerSafe: true, deadlineDays: 2, category: "design" },
+    { id: 2, title: "Translate product captions EN to BM", org: "BumiCraft", location: "Remote", pay: 40, tags: ["translation", "english", "malay", "writing"], beginnerSafe: true, deadlineDays: 3, category: "writing" },
+    { id: 3, title: "Event poster for campus fair", org: "University Career Centre", location: "On-campus", pay: 50, tags: ["graphic design", "poster", "canva", "event"], beginnerSafe: true, deadlineDays: 4, category: "design" },
+    { id: 4, title: "Instagram Reels for food stall", org: "Nasi Lemak Antarabangsa", location: "Shah Alam", pay: 60, tags: ["short-form video", "video editing", "social media", "reels"], beginnerSafe: false, deadlineDays: 5, category: "video" },
+    { id: 5, title: "Product data entry for online store", org: "BorongMurah", location: "Remote", pay: 30, tags: ["data entry", "spreadsheet", "excel", "admin"], beginnerSafe: true, deadlineDays: 2, category: "data-entry" },
+    { id: 6, title: "Write five product descriptions", org: "Tania Skincare", location: "Remote", pay: 45, tags: ["copywriting", "writing", "english", "marketing"], beginnerSafe: true, deadlineDays: 3, category: "writing" },
+    { id: 7, title: "Festive sale banner set", org: "Pasar Digital", location: "Kuala Lumpur", pay: 55, tags: ["graphic design", "banner", "canva", "social media"], beginnerSafe: true, deadlineDays: 4, category: "design" },
+    { id: 8, title: "Short explainer video captions", org: "EduBijak", location: "Remote", pay: 48, tags: ["short-form video", "captions", "translation", "video editing"], beginnerSafe: false, deadlineDays: 6, category: "video" },
+  ],
+
+  /* --------------------------------------------------------------------------
+   * Screen 3 — skill vs market-demand data for the Canvas radar chart.
+   * level  = persona's current self-rated skill (0-100)
+   * demand = current market demand (0-100)
+   * forecast = projected demand after the 90-day forecast button (0-100)
+   * ------------------------------------------------------------------------*/
+  skills: [
+    { name: "Social Media Design", short: "Social", level: 70, demand: 85, forecast: 97 },
+    { name: "Graphic Design", short: "Graphic", level: 65, demand: 72, forecast: 79 },
+    { name: "Short-form Video", short: "Video", level: 30, demand: 68, forecast: 84 },
+    { name: "Copywriting", short: "Copy", level: 45, demand: 49, forecast: 53 },
+    { name: "Data Entry", short: "Data", level: 60, demand: 36, forecast: 31 },
+    { name: "Translation", short: "Translate", level: 55, demand: 44, forecast: 48 },
+  ],
+
+  forecast: {
+    headline: "Entry-level social design demand +18% (90 days)",
+    disclaimer: "Forecast is an illustrative estimate from past gig trends, not a guarantee.",
+  },
+
+  /* Three example utterances for the "Demo script" rehearsal overlay */
+  demoScript: [
+    "Find a design gig in Petaling Jaya",
+    "I want a beginner writing job, remote",
+    "Show me video editing gigs",
+  ],
+};

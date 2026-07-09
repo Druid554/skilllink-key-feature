@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F9F8F" />
+  <meta name="description" content="SkillLink Voice & Visual Accessibility Suite — University Career Centre pilot. Web Speech, Web Audio and Canvas 2D accessibility prototype." />
+  <title>SkillLink · Voice & Visual Accessibility Suite</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body>
+  <!-- The whole app lives inside a 390×844 phone frame, centred on a soft page bg -->
+  <div class="page">
+
+    <div class="phone" id="phone">
+
+      <!-- ===== Decorative status bar (keeps the high-fidelity phone look) ===== -->
+      <div class="statusbar">
+        <span class="sb-time">9:41</span>
+        <span class="sb-right">
+          <!-- signal -->
+          <svg width="17" height="11" viewBox="0 0 17 11" aria-hidden="true"><rect x="0" y="7" width="3" height="4" rx="1" fill="currentColor"/><rect x="4.5" y="5" width="3" height="6" rx="1" fill="currentColor"/><rect x="9" y="2.5" width="3" height="8.5" rx="1" fill="currentColor"/><rect x="13.5" y="0" width="3" height="11" rx="1" fill="currentColor"/></svg>
+          <!-- wifi -->
+          <svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 4.2a10 10 0 0 1 14 0"/><path d="M3.5 6.7a6.4 6.4 0 0 1 9 0"/><path d="M6 9.2a2.8 2.8 0 0 1 4 0"/></svg>
+          <!-- battery -->
+          <svg width="25" height="12" viewBox="0 0 25 12" aria-hidden="true"><rect x="0.5" y="0.5" width="21" height="11" rx="3" fill="none" stroke="currentColor" stroke-opacity="0.5"/><rect x="2" y="2" width="16" height="8" rx="1.6" fill="currentColor"/><rect x="23" y="4" width="1.5" height="4" rx="0.75" fill="currentColor"/></svg>
+        </span>
+      </div>
+
+      <!-- ===== Pilot banner — the "local organisation" framing for criterion 9.0 ===== -->
+      <header class="pilot-banner">
+        <span class="pilot-dot" aria-hidden="true"></span>
+        <span id="pilotBannerText">University Career Centre · SkillLink Accessibility Pilot</span>
+      </header>
+
+      <!-- ===== Segmented control = primary navigation between the 3 screens ===== -->
+      <nav class="segmented" role="tablist" aria-label="Accessibility suite screens">
+        <button class="seg active" role="tab" aria-selected="true" data-screen="learn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <span>Learn</span>
+        </button>
+        <button class="seg" role="tab" aria-selected="false" data-screen="gigs">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><line x1="12" y1="18" x2="12" y2="22"/></svg>
+          <span>Search</span>
+        </button>
+        <button class="seg" role="tab" aria-selected="false" data-screen="skills">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 21 8.5 17.5 19 6.5 19 3 8.5"/><polygon points="12 7 16.5 10.2 14.8 15.5 9.2 15.5 7.5 10.2"/></svg>
+          <span>Skills</span>
+        </button>
+      </nav>
+
+      <!-- ===== Scrollable screen area ===== -->
+      <main class="screens" id="screens">
+
+        <!-- ===================================================================
+             SCREEN 1 — Voice Learning Assistant
+             Web Speech API (SpeechSynthesis) + Canvas 2D equaliser
+        ==================================================================== -->
+        <section class="screen active" id="screen-learn" role="tabpanel" aria-label="Voice Learning Assistant">
+          <div class="screen-head">
+            <h1>Voice Learning Assistant</h1>
+            <p class="sub">Listen to your lesson with words highlighted in sync.</p>
+          </div>
+
+          <!-- Course meta card -->
+          <div class="card course-card">
+            <div class="chips">
+              <span class="pill pill-teal">SOLS Foundation</span>
+              <span class="pill pill-muted">Lesson 3</span>
+            </div>
+            <h2 class="course-title" id="courseTitle">Mobile Design Basics — Lesson 3: Canva poster layout</h2>
+            <p class="course-persona">Reading for <strong id="personaName">Amirah Zulkifli</strong> · low-literacy mode ready</p>
+          </div>
+
+          <!-- Canvas equaliser: animates only while speechSynthesis.speaking -->
+          <div class="card eq-card">
+            <canvas id="eqCanvas" width="326" height="84" aria-label="Audio equaliser visualisation"></canvas>
+            <span class="eq-state" id="eqState">Idle</span>
+          </div>
+
+          <!-- Transcript: app.js fills this with per-word spans for boundary highlighting -->
+          <div class="card transcript-card">
+            <div class="transcript" id="transcript" aria-live="off"></div>
+          </div>
+
+          <!-- Playback + accessibility controls -->
+          <div class="card controls-card">
+            <div class="control-row">
+              <button id="listenBtn" class="btn btn-primary">
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="ico-fill"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                <span>Listen</span>
+              </button>
+              <button id="pauseBtn" class="btn btn-ghost" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="ico-fill"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+                <span>Pause</span>
+              </button>
+              <button id="stopBtn" class="btn btn-ghost" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="ico-fill"><rect x="5" y="5" width="14" height="14" rx="3"/></svg>
+                <span>Stop</span>
+              </button>
+            </div>
+
+            <div class="control-line">
+              <span class="ctl-label">Language</span>
+              <div class="seg-mini" id="langToggle" role="group" aria-label="Voice language">
+                <button data-lang="en" class="active">EN</button>
+                <button data-lang="ms">BM</button>
+              </div>
+            </div>
+            <p class="note" id="langNote" hidden></p>
+
+            <div class="slider-row">
+              <label for="rate">Speed <span class="slider-val" id="rateVal">1.0×</span></label>
+              <input type="range" id="rate" min="0.6" max="1.5" step="0.1" value="1" />
+            </div>
+            <div class="slider-row">
+              <label for="pitch">Pitch <span class="slider-val" id="pitchVal">1.0</span></label>
+              <input type="range" id="pitch" min="0.6" max="1.5" step="0.1" value="1" />
+            </div>
+
+            <div class="control-line">
+              <span class="ctl-label">Low-literacy mode <span class="ctl-hint">larger text</span></span>
+              <label class="switch">
+                <input type="checkbox" id="largeText" />
+                <span class="track" aria-hidden="true"></span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             SCREEN 2 — Voice Gig Search
+             Web Speech (SpeechRecognition) + Web Audio (AnalyserNode) +
+             SpeechSynthesis (speaks the top match) + Canvas waveform
+        ==================================================================== -->
+        <section class="screen" id="screen-gigs" role="tabpanel" aria-label="Voice Gig Search" hidden>
+          <div class="screen-head">
+            <h1>Voice Gig Search</h1>
+            <p class="sub">Speak to find a beginner-safe micro-gig.</p>
+          </div>
+
+          <!-- Mic + live waveform -->
+          <div class="card mic-card">
+            <canvas id="waveCanvas" width="326" height="96" aria-label="Microphone waveform"></canvas>
+            <button id="micBtn" class="mic-btn" aria-label="Start voice search">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="ico-stroke"><path d="M12 1a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><line x1="12" y1="18" x2="12" y2="22"/></svg>
+            </button>
+            <p class="interim" id="interim">Tap the mic and say what you want.</p>
+            <p class="hint" id="micHint" hidden>Voice needs Chrome + a microphone. The text box below always works.</p>
+          </div>
+
+          <!-- Text fallback: runs the EXACT same ranking pipeline as voice -->
+          <div class="card search-card">
+            <input type="text" id="searchInput" placeholder="e.g. find a design gig in Petaling Jaya" autocomplete="off" />
+            <button id="searchBtn" class="btn btn-primary">Search</button>
+          </div>
+
+          <p class="results-label" id="resultsLabel" hidden></p>
+          <div class="results" id="results"></div>
+        </section>
+
+        <!-- ===================================================================
+             SCREEN 3 — Skill Radar + Audio Feedback
+             Canvas 2D radar chart + Web Audio (OscillatorNode sonification)
+        ==================================================================== -->
+        <section class="screen" id="screen-skills" role="tabpanel" aria-label="Skill Radar" hidden>
+          <div class="screen-head">
+            <h1>Skill Radar</h1>
+            <p class="sub">Your skills versus live market demand.</p>
+          </div>
+
+          <div class="card forecast-head">
+            <span class="trend-pill" id="forecastTrend">▲ +18%</span>
+            <span class="forecast-text" id="forecastHeadline">Entry-level social design demand (90 days)</span>
+          </div>
+
+          <!-- Radar canvas: two overlaid polygons (your level vs market demand) -->
+          <div class="card radar-card">
+            <canvas id="radarCanvas" width="326" height="300" aria-label="Skill versus demand radar chart"></canvas>
+            <div class="legend">
+              <span class="legend-item"><i class="dot dot-teal"></i> Your level</span>
+              <span class="legend-item"><i class="dot dot-blue"></i> Market demand</span>
+            </div>
+          </div>
+
+          <!-- Tappable skill rows — each plays an Oscillator chime (pitch = demand) -->
+          <div class="card skill-list" id="skillList"></div>
+
+          <button id="forecastBtn" class="btn btn-primary btn-block">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="ico-stroke"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+            <span>Run 90-day forecast</span>
+          </button>
+          <p class="disclaimer" id="forecastDisclaimer">Forecast is an illustrative estimate from past gig trends, not a guarantee.</p>
+        </section>
+
+      </main>
+
+      <!-- ===== Fixed footer chip: lists the standard APIs live on THIS screen ===== -->
+      <div class="api-chip" id="apiChip" aria-label="Standard APIs in use on this screen">
+        <span class="api-chip-key">APIs</span>
+        <span class="api-chip-tags" id="apiTags"></span>
+      </div>
+
+      <!-- ===== Bottom tab bar (design-system standard nav, 5 items) ===== -->
+      <nav class="tabbar" aria-label="App sections">
+        <button class="tab" data-nav="home">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>Home</span>
+        </button>
+        <button class="tab" data-screen="learn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <span>Learn</span>
+        </button>
+        <button class="tab" data-screen="gigs">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          <span>Gigs</span>
+        </button>
+        <button class="tab" data-screen="skills">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="20" x2="6" y2="14"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="18" y1="20" x2="18" y2="10"/></svg>
+          <span>Portfolio</span>
+        </button>
+        <button class="tab" data-nav="mentor">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg>
+          <span>Mentor</span>
+        </button>
+      </nav>
+
+      <!-- ===== Floating help button → opens the Demo script overlay ===== -->
+      <button class="fab" id="demoBtn" aria-label="Open demo script">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="ico-stroke"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </button>
+
+      <!-- ===== Demo script overlay (dismissible) ===== -->
+      <div class="overlay" id="demoOverlay" hidden>
+        <div class="sheet" role="dialog" aria-modal="true" aria-label="Demo script">
+          <div class="sheet-grip" aria-hidden="true"></div>
+          <h3>Demo script</h3>
+          <p class="sheet-sub">For the live presentation — try saying (or typing) one of these on the Search screen:</p>
+          <ul class="demo-list" id="demoList"></ul>
+          <button class="btn btn-primary btn-block" id="demoClose">Got it</button>
+        </div>
+      </div>
+
+      <!-- ===== Lightweight toast for nav hints / status ===== -->
+      <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    </div>
+  </div>
+
+  <!-- Mock data first, then app logic. Plain scripts (no module/bundler needed). -->
+  <script src="data.js"></script>
+  <script src="app.js?v=3"></script>
+</body>
+</html>
