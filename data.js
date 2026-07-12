@@ -1,7 +1,7 @@
 /* ============================================================================
  * data.js — SkillLink Voice & Visual Accessibility Suite
  * Mock data only. No network, no backend. Everything is hard-coded here so the
- * prototype runs fully offline (file:// or localhost) per the alpha brief.
+ * prototype runs fully offline (file:// or localhost).
  *
  * Exposed as a single global `APP_DATA` (plain <script>, not a module) so that
  * app.js can read it directly.
@@ -17,7 +17,7 @@ const APP_DATA = {
     segment: "B40",
   },
 
-  /* Pilot framing — the "local organisation" required by criterion 9.0 */
+  /* Pilot framing — the local organisation this feature is built for */
   pilot: {
     org: "University Career Centre",
     banner: "University Career Centre · SkillLink Accessibility Pilot",
@@ -25,9 +25,10 @@ const APP_DATA = {
 
   /* --------------------------------------------------------------------------
    * Screen 1 — lesson transcript, read aloud by the Web Speech API.
-   * Two language versions so the EN / Bahasa Malaysia toggle can switch BOTH
-   * the spoken voice AND the on-screen text. Each is an array of paragraphs;
-   * app.js splits them into per-word <span>s for boundary-event highlighting.
+   * Three language versions so the EN / Bahasa Malaysia / 中文 toggle can switch
+   * BOTH the spoken voice AND the on-screen text. Each is an array of paragraphs;
+   * app.js splits them into per-word (per-character for 中文) <span>s for
+   * boundary-event highlighting.
    * ------------------------------------------------------------------------*/
   lesson: {
     title: "Mobile Design Basics — Lesson 3: Canva poster layout",
@@ -45,6 +46,12 @@ const APP_DATA = {
         "Mulakan dengan satu titik fokus. Ini elemen tunggal yang anda mahu orang perasan dahulu, biasanya tajuk utama atau imej penting. Jadikan ia besar, beri ruang, dan biar yang lain menyokongnya. Jika dua perkara menjerit serentak, poster jadi bising dan mesej hilang.",
         "Kontras menjadikan titik fokus menonjol. Padankan tajuk gelap dan tebal dengan latar belakang cerah, atau letak warna jenama terang di sebelah warna neutral yang tenang. Kontras bukan sahaja warna; ia juga saiz, berat, dan bentuk. Kontras kuat membantu pembaca berpenglihatan rendah dan jelas di skrin telefon kecil.",
         "Akhir sekali, guna ruang untuk mengekalkan susun atur yang tenang. Kumpulkan item berkaitan bersama dan tinggalkan ruang kosong yang luas, dipanggil ruang putih, di sekelilingnya. Margin sekata dan jarak konsisten menjadikan poster terasa boleh dipercayai dan mudah diimbas. Simpan kerja anda, eksport sebagai PNG, dan anda sedia untuk berkongsi.",
+      ],
+      zh: [
+        "欢迎来到第三课。今天我们用 Canva 设计一张简单的海报。好的海报会按清晰的顺序引导视线,我们称之为视觉层次。最重要的信息应该最大、最醒目,让观看者在三秒内就能理解。",
+        "先确定一个视觉焦点。它是你希望人们最先注意到的那个元素,通常是标题或一张关键图片。把它放大、留出空间,让其余元素为它服务。如果两个元素同时抢眼,海报就会显得杂乱,信息也会被淹没。",
+        "对比能让焦点更突出。让深色、粗重的标题搭配浅色背景,或把明亮的品牌色放在沉静的中性色旁边。对比不只是颜色,也包括大小、粗细和形状。强对比能帮助低视力的读者,在小小的手机屏幕上也清晰易读。",
+        "最后,用间距让版面保持从容。把相关的元素归为一组,并在它们周围留出充足的空白,这被称为留白。均匀的边距和一致的间隔会让海报显得可信、易于浏览。保存你的作品,导出为 PNG,就可以分享了。",
       ],
     },
   },

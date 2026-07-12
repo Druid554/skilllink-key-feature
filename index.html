@@ -7,7 +7,7 @@
   <meta name="description" content="SkillLink Voice & Visual Accessibility Suite — University Career Centre pilot. Web Speech, Web Audio and Canvas 2D accessibility prototype." />
   <title>SkillLink · Voice & Visual Accessibility Suite</title>
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <!-- The whole app lives inside a 390×844 phone frame, centred on a soft page bg -->
@@ -28,7 +28,7 @@
         </span>
       </div>
 
-      <!-- ===== Pilot banner — the "local organisation" framing for criterion 9.0 ===== -->
+      <!-- ===== Pilot banner — the local organisation this feature is built for ===== -->
       <header class="pilot-banner">
         <span class="pilot-dot" aria-hidden="true"></span>
         <span id="pilotBannerText">University Career Centre · SkillLink Accessibility Pilot</span>
@@ -106,6 +106,7 @@
               <div class="seg-mini" id="langToggle" role="group" aria-label="Voice language">
                 <button data-lang="en" class="active">EN</button>
                 <button data-lang="ms">BM</button>
+                <button data-lang="zh">中文</button>
               </div>
             </div>
             <p class="note" id="langNote" hidden></p>
@@ -132,7 +133,7 @@
         <!-- ===================================================================
              SCREEN 2 — Voice Gig Search
              Web Speech (SpeechRecognition) + Web Audio (AnalyserNode) +
-             SpeechSynthesis (speaks the top match) + Canvas waveform
+             SpeechSynthesis (tap-to-listen per result) + Canvas waveform
         ==================================================================== -->
         <section class="screen" id="screen-gigs" role="tabpanel" aria-label="Voice Gig Search" hidden>
           <div class="screen-head">
@@ -250,6 +251,6 @@
 
   <!-- Mock data first, then app logic. Plain scripts (no module/bundler needed). -->
   <script src="data.js"></script>
-  <script src="app.js?v=3"></script>
+  <script src="app.js"></script>
 </body>
 </html>

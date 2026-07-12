@@ -52,8 +52,8 @@ Install as a PWA from Chrome's address-bar install icon if you like.
 
 | Screen | What it does | Visual technique | Audio technique | Standard API(s) |
 |---|---|---|---|---|
-| **1 · Voice Learning Assistant** | Reads the SOLS Foundation Lesson 3 transcript aloud; the spoken word is highlighted live; EN / Bahasa Malaysia toggle; rate & pitch; large-text low-literacy mode | Canvas 2D **equaliser** that animates only while speaking + synced **word highlighting** | **Text-to-speech** read-aloud (`SpeechSynthesisUtterance` + `boundary` event) | **Web Speech API** (`speechSynthesis`), **Canvas 2D API** |
-| **2 · Voice Gig Search** | Speak (or type) a request; live transcript; NLP-style ranking over 8 gigs; reads the top match aloud | Real-time **microphone waveform** drawn on Canvas | **Voice input** + **spoken** top-match confirmation | **Web Speech API** (`SpeechRecognition`), **Web Audio API** (`getUserMedia` → `AnalyserNode`), `speechSynthesis`, **Canvas 2D API** |
+| **1 · Voice Learning Assistant** | Reads the SOLS Foundation Lesson 3 transcript aloud; the spoken word is highlighted live; EN / Bahasa Malaysia / 中文 toggle; rate & pitch; large-text low-literacy mode | Canvas 2D **equaliser** that animates only while speaking + synced **word highlighting** | **Text-to-speech** read-aloud (`SpeechSynthesisUtterance` + `boundary` event) | **Web Speech API** (`speechSynthesis`), **Canvas 2D API** |
+| **2 · Voice Gig Search** | Speak (or type) a request; live transcript; NLP-style ranking over 8 gigs; tap **Listen** on any result to hear it | Real-time **microphone waveform** drawn on Canvas | **Voice input** + **tap-to-listen** results (pausable) | **Web Speech API** (`SpeechRecognition`), **Web Audio API** (`getUserMedia` → `AnalyserNode`), `speechSynthesis`, **Canvas 2D API** |
 | **3 · Skill Radar + Audio Feedback** | Radar of your level vs market demand; tap a skill for an audio cue; 90-day forecast animation | Animated Canvas **radar / spider chart** (two overlaid polygons) | **Sonification** — each skill plays a chime whose pitch maps to demand; rising tone on forecast | **Canvas 2D API**, **Web Audio API** (`OscillatorNode` + `GainNode`) |
 
 The fixed footer chip on each screen names the standard APIs it is currently using.
@@ -92,7 +92,7 @@ A small hint explains that voice needs Chrome + a microphone — the app never l
 | `index.html` | Phone-frame markup, three screens, nav, footer API chip, demo overlay |
 | `styles.css` | Design system (matches the Penpot tokens exactly) |
 | `app.js` | All behaviour: TTS, speech recognition, Web Audio, Canvas drawing, ranking, fallbacks |
-| `data.js` | Mock data: persona, bilingual transcript, gigs, skill/demand figures |
+| `data.js` | Mock data: persona, trilingual transcript (EN/BM/中文), gigs, skill/demand figures |
 | `manifest.webmanifest` | PWA metadata (teal theme, standalone, inline SVG icon) |
 | `sw.js` | App-shell service worker for offline use |
 

@@ -1,8 +1,8 @@
 /* ============================================================================
  * app.js — SkillLink Voice & Visual Accessibility Suite
  *
- * Standard browser APIs used (criterion 9.0 evidence):
- *   • Web Speech API · SpeechSynthesis  — Screen 1 read-aloud + Screen 2 top match
+ * Standard browser APIs used:
+ *   • Web Speech API · SpeechSynthesis  — Screen 1 read-aloud + Screen 2 per-result listen
  *   • Web Speech API · SpeechRecognition — Screen 2 voice gig search
  *   • Web Audio API   · AnalyserNode     — Screen 2 live microphone waveform
  *   • Web Audio API   · OscillatorNode   — Screen 3 skill sonification / chimes
@@ -196,13 +196,15 @@
   // Build per-word <span>s so the utterance `boundary` event can highlight them.
   function buildTranscript(lang) {
     transcriptEl.innerHTML = "";
+    transcriptEl.classList.toggle("cjk", lang === "zh"); // tight per-character spans for 中文
     allWords = [];
     segData = [];
     APP_DATA.lesson.transcript[lang].forEach((para) => {
       const p = document.createElement("p");
       const segWords = [];
       let segText = "";
-      para.split(/(\s+)/).forEach((tok) => {
+      // EN/BM split on whitespace; 中文 has no spaces, so split per character.
+      (lang === "zh" ? Array.from(para) : para.split(/(\s+)/)).forEach((tok) => {
         if (!tok) return;
         if (/^\s+$/.test(tok)) {
           p.appendChild(document.createTextNode(tok));
@@ -278,9 +280,9 @@
 
   function pickVoice(lang) {
     if (!voices.length) voices = speechSynthesis.getVoices();
-    const code = lang === "ms" ? "ms" : "en";
+    const code = lang === "ms" ? "ms" : lang === "zh" ? "zh" : "en";
     let v = voices.find((x) => x.lang.toLowerCase().startsWith(code));
-    if (!v && lang === "ms") v = voices.find((x) => x.lang.toLowerCase().startsWith("en")); // BM fallback
+    if (!v && (lang === "ms" || lang === "zh")) v = voices.find((x) => x.lang.toLowerCase().startsWith("en")); // BM / 中文 fallback
     if (!v) v = voices.find((x) => x.default) || voices[0] || null;
     return v;
   }
@@ -292,6 +294,12 @@
       if (!hasMs)
         langNote.textContent =
           "No Bahasa Malaysia voice is installed on this device — reading the BM text with an English voice.";
+    } else if (currentLang === "zh") {
+      const hasZh = voices.some((v) => v.lang.toLowerCase().startsWith("zh"));
+      langNote.hidden = hasZh;
+      if (!hasZh)
+        langNote.textContent =
+          "No Chinese voice is installed on this device — showing the 中文 text; install a Chinese voice to hear it read aloud.";
     } else {
       langNote.hidden = true;
     }
@@ -339,7 +347,7 @@
       // Web Speech API · SpeechSynthesisUtterance — one per paragraph
       const u = new SpeechSynthesisUtterance(seg.text);
       if (voice) u.voice = voice;
-      u.lang = voice ? voice.lang : currentLang === "ms" ? "ms-MY" : "en-US";
+      u.lang = voice ? voice.lang : currentLang === "ms" ? "ms-MY" : currentLang === "zh" ? "zh-CN" : "en-US";
       u.rate = rate;
       u.pitch = pitch;
       u.onboundary = (e) => {

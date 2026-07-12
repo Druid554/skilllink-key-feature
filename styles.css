@@ -4,7 +4,7 @@
  * ==========================================================================*/
 
 :root {
-  /* ----- Colour system (from the brief) ----- */
+  /* ----- Colour system (matches the Penpot design tokens) ----- */
   --bg: #F4F7FB;
   --white: #FFFFFF;
   --ink: #102A43;       /* primary text */
@@ -205,6 +205,7 @@ body {
 .transcript .w { border-radius: 4px; padding: 0 1px; transition: background .08s ease, color .08s ease; }
 .transcript .w.spoken { background: var(--teal); color: #fff; }
 .transcript .w.read { color: var(--muted); }
+.transcript.cjk .w { padding: 0; } /* 中文: keep per-character spans tight */
 
 /* Low-literacy / large-text mode */
 .phone.large-text .transcript { font-size: 19px; line-height: 1.75; }
