@@ -57,6 +57,32 @@ const APP_DATA = {
   },
 
   /* --------------------------------------------------------------------------
+   * Screen 1 (AI Support panel) — the AI-generated learning path, read aloud by
+   * the same Web Speech + highlight engine as the lesson (EN / BM / 中文).
+   * ------------------------------------------------------------------------*/
+  learningPath: {
+    title: "Your AI learning path — social-media design",
+    provider: "AI Support",
+    transcript: {
+      en: [
+        "This is your AI learning path. Based on your goal to become a social-media designer and your low-data connection, the assistant has arranged three steps you can finish on a phone, mostly offline.",
+        "Step one is Mobile Design Basics from SOLS Foundation, which you have already started. It teaches poster layout and visual hierarchy, and earns your first verified badge.",
+        "Step two unlocks short-form video once that badge is earned, because demand for entry-level social design is rising. Step three applies for a beginner-safe paid gig, so your learning turns into real, verified work.",
+      ],
+      ms: [
+        "Ini laluan pembelajaran AI anda. Berdasarkan matlamat anda untuk menjadi pereka media sosial dan sambungan data rendah anda, pembantu telah menyusun tiga langkah yang boleh anda siapkan pada telefon, kebanyakannya di luar talian.",
+        "Langkah pertama ialah Asas Reka Bentuk Mudah Alih daripada SOLS Foundation, yang sudah anda mulakan. Ia mengajar susun atur poster dan hierarki visual, dan memberikan lencana disahkan pertama anda.",
+        "Langkah kedua membuka video bentuk pendek setelah lencana itu diperoleh, kerana permintaan untuk reka bentuk sosial peringkat permulaan semakin meningkat. Langkah ketiga memohon kerja bergaji mesra pemula, supaya pembelajaran anda bertukar menjadi kerja sebenar yang disahkan.",
+      ],
+      zh: [
+        "这是你的 AI 学习路径。根据你想成为社交媒体设计师的目标,以及你流量有限的网络,助手为你安排了三个步骤,大多可以在手机上离线完成。",
+        "第一步是 SOLS Foundation 的《移动设计基础》,你已经开始学了。它教海报排版和视觉层次,并帮你拿到第一枚已验证徽章。",
+        "第二步在你拿到徽章后解锁短视频,因为入门级社交设计的市场需求正在上升。第三步申请一份对新手友好的有偿工作,让你的学习变成真实、可验证的工作。",
+      ],
+    },
+  },
+
+  /* --------------------------------------------------------------------------
    * Screen 2 — gig dataset for the voice/text search.
    * Spread across design / writing / data-entry / video so the NLP-style
    * matcher has real range to rank over.

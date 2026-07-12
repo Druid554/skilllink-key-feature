@@ -4,7 +4,7 @@
  * http(s)/localhost. On file:// the worker is never registered (see app.js).
  * ==========================================================================*/
 
-const CACHE = "skilllink-v2";
+const CACHE = "skilllink-v3";
 const ASSETS = [
   "./",
   "./index.html",

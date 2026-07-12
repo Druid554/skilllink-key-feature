@@ -44,6 +44,10 @@
   const largeText = $("#largeText");
   const eqCanvas = $("#eqCanvas");
   const eqState = $("#eqState");
+  const sourceToggle = $("#sourceToggle");
+  const courseTitle = $("#courseTitle");
+  const providerPill = $("#providerPill");
+  const lessonPill = $("#lessonPill");
 
   // Screen 2
   const waveCanvas = $("#waveCanvas");
@@ -88,7 +92,7 @@
   }
 
   function roundRect(ctx, x, y, w, h, r) {
-    r = Math.min(r, w / 2, h / 2);
+    r = Math.max(0, Math.min(r, w / 2, h / 2));
     ctx.beginPath();
     ctx.moveTo(x + r, y);
     ctx.arcTo(x + w, y, x + w, y + h, r);
@@ -110,7 +114,12 @@
     c._w = cssW;
     c._h = cssH;
   }
-  const getCtx = (c) => ({ ctx: c._ctx, w: c._w, h: c._h });
+  const getCtx = (c) => {
+    // Lazily size the canvas if it hasn't been sized yet (e.g. a control is used
+    // before the ResizeObserver has run), so drawing never hits an undefined ctx.
+    if (!c._ctx) sizeCanvas(c, parseInt(c.getAttribute("height"), 10) || 84);
+    return { ctx: c._ctx, w: c._w, h: c._h };
+  };
 
   /* ========================================================================
    * NAVIGATION + footer API chip
@@ -188,6 +197,8 @@
    * ======================================================================*/
   let voices = [];
   let currentLang = "en";
+  let currentSource = "lesson"; // 'lesson' | 'path' — what the AI Support panel reads aloud
+  const activeContent = () => (currentSource === "path" ? APP_DATA.learningPath : APP_DATA.lesson);
   let allWords = []; // flat: [{ el }]
   let segData = []; // per paragraph: { text, words:[{start,end,gi}] }
   let lastGi = -1;
@@ -199,7 +210,7 @@
     transcriptEl.classList.toggle("cjk", lang === "zh"); // tight per-character spans for 中文
     allWords = [];
     segData = [];
-    APP_DATA.lesson.transcript[lang].forEach((para) => {
+    activeContent().transcript[lang].forEach((para) => {
       const p = document.createElement("p");
       const segWords = [];
       let segText = "";
@@ -464,6 +475,21 @@
         updateLangNote();
       };
     });
+
+    // AI Support panel: switch between reading the lesson and the AI learning path.
+    if (sourceToggle)
+      sourceToggle.querySelectorAll("button").forEach((b) => {
+        b.onclick = () => {
+          currentSource = b.dataset.src;
+          sourceToggle.querySelectorAll("button").forEach((x) => x.classList.toggle("active", x === b));
+          const isPath = currentSource === "path";
+          if (courseTitle) courseTitle.textContent = activeContent().title;
+          if (providerPill) providerPill.textContent = isPath ? "AI Support" : "SOLS Foundation";
+          if (lessonPill) lessonPill.textContent = isPath ? "Learning path" : "Lesson 3";
+          stopSpeak();
+          buildTranscript(currentLang);
+        };
+      });
 
     rateInput.oninput = () => (rateVal.textContent = (+rateInput.value).toFixed(1) + "×");
     pitchInput.oninput = () => (pitchVal.textContent = (+pitchInput.value).toFixed(1));

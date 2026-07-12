@@ -66,11 +66,26 @@
           <!-- Course meta card -->
           <div class="card course-card">
             <div class="chips">
-              <span class="pill pill-teal">SOLS Foundation</span>
-              <span class="pill pill-muted">Lesson 3</span>
+              <span class="pill pill-teal" id="providerPill">SOLS Foundation</span>
+              <span class="pill pill-muted" id="lessonPill">Lesson 3</span>
             </div>
             <h2 class="course-title" id="courseTitle">Mobile Design Basics — Lesson 3: Canva poster layout</h2>
             <p class="course-persona">Reading for <strong id="personaName">Amirah Zulkifli</strong> · low-literacy mode ready</p>
+          </div>
+
+          <!-- AI Support: choose what the assistant reads aloud — the lesson or your AI learning path -->
+          <div class="card ai-support-card">
+            <div class="chips">
+              <span class="pill pill-teal">✦ AI Support</span>
+            </div>
+            <p class="course-persona">Have the assistant read your personalised learning path aloud, with words highlighted.</p>
+            <div class="control-line">
+              <span class="ctl-label">Read</span>
+              <div class="seg-mini" id="sourceToggle" role="group" aria-label="What to read aloud">
+                <button data-src="lesson" class="active">Lesson</button>
+                <button data-src="path">Learning path</button>
+              </div>
+            </div>
           </div>
 
           <!-- Canvas equaliser: animates only while speechSynthesis.speaking -->
